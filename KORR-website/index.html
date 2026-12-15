@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KORR</title>
+<meta name="description" content="KORR makes mountain knitwear and cold-weather layers. Shop the Pixel Peaks jacquard beanie and the Winter 26 collection.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Inter+Tight:wght@400;500;600&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+/* VOICE  luxury retail: quiet, exact, black on white, one green taken from the beanie's knitted logo
+   IDEA   a fashion house storefront: giant serif masthead, tiny uppercase sans, edge-to-edge product grid
+   PICTURE the pixel ridgeline knitted into the KORR beanie, cut out and used as the banner on every page
+   COLOUR white ground, black ink, pale stone #f2f2f0 for image wells, logo green #4b905f
+   TYPE   Bodoni Moda (display) + Helvetica Neue / Inter Tight (text); logo in Marcellus to match the beanie
+   LAYOUT exactly three sizes site-wide: --l display, --m heading, --s everything else; tight 16px rhythm */
+:root{
+  color-scheme:light;
+  --bg:#fff;--ink:#000;--mute:#6b6b6b;--line:#000;--hair:#dcdcdc;--well:#f2f2f0;
+  --green:#4b905f;--green-ink:#2e6b41;
+  --l:clamp(44px,7vw,96px);
+  --m:24px;
+  --s:12px;
+  --serif:"Bodoni Moda","Didot","Bodoni 72",Georgia,serif;
+  --sans:"Helvetica Neue","Inter Tight",Helvetica,Arial,sans-serif;
+  --logo:"Marcellus","Optima","Friz Quadrata",Georgia,serif;
+  --gut:max(16px,2vw);
+  --gap:16px;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--s)/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,figure,ul,ol,dl,dd,table,blockquote{margin:0;padding:0;font-size:inherit;font-weight:inherit}
+button,input,select,textarea,table{font:inherit;color:inherit}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+p a,.txt a,td a{text-decoration:underline;text-underline-offset:3px}
+ul{list-style:none}
+
+/* the three sizes */
+.l{font:400 var(--l)/.95 var(--serif);letter-spacing:-.02em;text-transform:uppercase}
+.m{font:400 var(--m)/1.15 var(--serif);letter-spacing:-.01em}
+.up{text-transform:uppercase;letter-spacing:.02em}
+.b{font-weight:600}
+.mute{color:var(--mute)}
+
+/* header */
+.top{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;gap:var(--gap);padding:var(--gut) var(--gut) 12px}
+.logo{font:400 var(--l)/.8 var(--logo);color:var(--green);letter-spacing:.01em}
+.nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 20px;text-transform:uppercase;letter-spacing:.02em}
+.nav a{padding:6px 0;border-bottom:1px solid transparent}
+.nav a:hover,.nav a[aria-current=page]{border-color:var(--ink)}
+@media(max-width:720px){
+  .top{grid-template-columns:minmax(0,1fr)}
+  .nav{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:18px;scrollbar-width:none}
+  .nav a{flex:none}
+}
+
+/* banner + page head */
+.banner{height:clamp(140px,16vw,240px);padding:0 var(--gut);overflow:hidden}
+.banner img{width:100%;height:100%;object-fit:cover;object-position:center 45%;background:var(--well)}
+.banner.hero{height:clamp(300px,42vw,600px)}
+.banner.hero img{object-position:center 40%}
+.head{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:var(--gap);align-items:end;padding:20px var(--gut) 24px;border-bottom:1px solid var(--hair)}
+.head p{max-width:46ch}
+@media(max-width:720px){.head{grid-template-columns:minmax(0,1fr);gap:10px}}
+
+/* buttons */
+.btn{text-decoration:none!important;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border:1px solid var(--ink);background:var(--ink);color:#fff;text-transform:uppercase;letter-spacing:.04em;cursor:pointer}
+.btn:hover{background:#fff;color:var(--ink)}
+.btn.ghost{background:#fff;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.btn.wide{width:100%}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+
+/* shop grid */
+.sec{padding:24px var(--gut)}
+.sec+.sec{padding-top:0}
+.bar{display:flex;justify-content:space-between;align-items:baseline;gap:var(--gap);margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 4px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{display:block}
+.well{position:relative;aspect-ratio:4/5;background:var(--well);overflow:hidden}
+.well img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;transition:opacity .35s}
+.well img+img{opacity:0}
+.well img.photo{object-fit:cover;mix-blend-mode:normal}
+.well img.zoom{transform:scale(1.8);transform-origin:center 42%}
+.card:hover .well:not(.colour-well) img+img{opacity:1}
+.card:hover .well:not(.colour-well) img:first-child:not(:only-child){opacity:0}
+.tag{position:absolute;left:8px;top:8px;background:#fff;padding:2px 6px;text-transform:uppercase;letter-spacing:.04em}
+.info{display:grid;gap:2px;padding:8px 8px 0 0;text-transform:uppercase;letter-spacing:.02em}
+.price{white-space:nowrap}
+.was{text-decoration:line-through;color:var(--mute);margin-right:6px}
+.now{color:var(--green-ink)}
+.colour-card{position:relative}
+.colour-card .well .colour-preview{opacity:0;object-position:center 51%}
+.colour-card .well .colour-preview.on{opacity:1}
+.colour-card .well .colour-preview,.colour-card:hover .well .colour-preview{transition:opacity .12s ease-out;transform:none}
+.swatches{display:flex;flex-wrap:wrap;gap:2px}
+.swatch{display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid transparent;background:#fff;cursor:pointer}
+.swatch:hover,.swatch[aria-pressed=true]{border-color:var(--ink)}
+.swatch span{width:22px;height:22px;border:1px solid #0002;border-radius:50%;background:linear-gradient(135deg,var(--knit) 50%,var(--peaks) 50%)}
+.colour-card .swatches{position:absolute;bottom:8px;left:8px;width:min(212px,calc(100% - 16px));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#fff;padding:2px}
+.colour-card .swatch{width:100%;height:38px}
+.colour-card .swatch span{width:18px;height:18px}
+@media(hover:hover) and (pointer:fine){
+  .colour-card .swatches{opacity:0;transition:opacity .12s ease-out}
+  .colour-card:hover .swatches,.colour-card:focus-within .swatches{opacity:1}
+}
+
+/* product page */
+.pdp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr) minmax(0,1fr);gap:var(--gap);padding:24px var(--gut)}
+.pdp .side{position:sticky;top:16px;align-self:start;display:grid;gap:16px}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.colour-gallery .gal{display:block}
+.colour-gallery .well{aspect-ratio:5/4}
+.colour-gallery .well img{mix-blend-mode:normal}
+.colour-gallery .well .photo{object-position:center 51%}
+.image-options{display:flex;gap:4px;margin-top:4px}
+.image-options button{width:74px;border:1px solid var(--hair);background:var(--well);padding:0;cursor:pointer}
+.image-options button:hover,.image-options button[aria-pressed=true]{border-color:var(--ink)}
+.image-options img{width:100%;aspect-ratio:5/4;object-fit:contain}
+.image-options img.photo{object-fit:cover;object-position:center 51%}
+.image-options span{display:block;background:#fff;padding:2px 4px;text-transform:uppercase}
+.dots{display:none}
+.sizes{display:flex;flex-wrap:wrap;gap:4px}
+.sizes button{min-height:44px;min-width:44px;padding:0 14px;border:1px solid var(--hair);background:#fff;cursor:pointer;text-transform:uppercase}
+.sizes button[aria-pressed=true]{border-color:var(--ink)}
+.note{min-height:1.6em;color:var(--green-ink);text-transform:uppercase}
+.spec{border-top:1px solid var(--hair)}
+.spec li{padding:8px 0;border-bottom:1px solid var(--hair)}
+@media(max-width:900px){
+  .pdp{grid-template-columns:minmax(0,1fr)}
+  .pdp .side{position:static}
+  .pdp .gal-wrap{order:-1}
+  .pdp:has(.colour-gallery) .side.txt{order:1}
+  .gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:4px;scrollbar-width:none}
+  .gal>*{flex:0 0 100%;scroll-snap-align:start}
+  .dots{display:flex;gap:6px;justify-content:center;padding-top:8px}
+  .dots span{width:6px;height:6px;border-radius:50%;background:var(--hair)}
+  .dots span.on{background:var(--ink)}
+}
+
+/* content sections: heading column + body column */
+.blk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:var(--gap);padding:24px var(--gut);border-bottom:1px solid var(--hair)}
+.blk>h2{position:sticky;top:16px;align-self:start}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
+.cols>div{border-top:1px solid var(--ink);padding-top:8px;display:grid;gap:6px;align-content:start}
+.txt{display:grid;gap:10px;max-width:72ch}
+.txt h3,.cols h3{font-weight:600;text-transform:uppercase;letter-spacing:.02em}
+.kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px}
+.kv dt{text-transform:uppercase;letter-spacing:.02em;font-weight:600}
+@media(max-width:720px){.blk{grid-template-columns:minmax(0,1fr)}.blk>h2{position:static}}
+
+/* Brand Strategy */
+.strategy{--strategy-rule:#d9dfd9;--strategy-tint:#f1f5f0;color:#171b18;font-size:16px;line-height:1.6}
+.strategy-inner{width:min(1120px,calc(100% - 2 * var(--gut)));margin-inline:auto}
+.strategy-intro{display:grid;gap:14px;padding-block:clamp(28px,5vw,64px) 24px}
+.strategy-intro .l{font-size:clamp(40px,6vw,84px)}
+.strategy-intro p,.strategy-section>p{max-width:68ch}
+.strategy-banner{height:clamp(140px,22vw,280px);width:100%;object-fit:cover;object-position:center 43%}
+.strategy-section{display:grid;gap:20px;padding-block:clamp(30px,5vw,60px);border-bottom:1px solid var(--strategy-rule)}
+.strategy-section h2{font:400 clamp(30px,4vw,48px)/1.05 var(--serif);letter-spacing:-.02em}
+.strategy h3{font:400 24px/1.15 var(--serif)}
+.strategy-company,.strategy-pair,.strategy-four{display:grid;gap:16px}
+.strategy-company{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+.strategy-logo{display:grid;place-items:center;min-height:132px;padding:24px;background:var(--strategy-tint)}
+.strategy-logo .logo{color:var(--green-ink);font-size:clamp(48px,8vw,100px)}
+.strategy-foundation{display:grid;gap:12px;align-content:center}
+.strategy-foundation dt{font-weight:600}
+.strategy-pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.strategy-four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.strategy-item{display:grid;gap:8px;align-content:start;padding-top:14px;border-top:1px solid var(--strategy-rule)}
+.strategy-box{display:grid;align-content:start;gap:10px;background:var(--strategy-tint);padding:clamp(16px,3vw,28px)}
+.strategy-source{font-size:13px}
+.strategy-actions{padding-block:24px}
+@media(max-width:900px){.strategy-four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.strategy-company,.strategy-pair,.strategy-four{grid-template-columns:minmax(0,1fr)}}
+
+/* tables */
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-weight:600;text-transform:uppercase;letter-spacing:.02em;border-bottom:1px solid var(--ink)}
+th,td{padding:8px 12px 8px 0;vertical-align:top;border-bottom:1px solid var(--hair)}
+td.t{white-space:nowrap}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--hair)}.stack td{display:flex;gap:12px;border:0;padding:2px 0}.stack td::before{content:attr(data-l);flex:0 0 7.5em;font-weight:600;text-transform:uppercase}}
+
+/* print ads */
+.ads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.ad{aspect-ratio:4/5;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:20px}
+.ad.a{background:var(--well)}
+.ad.a img{position:absolute;inset:12% 8% 14%;width:84%;height:74%;object-fit:contain;mix-blend-mode:multiply}
+.ad.b{background:#0d0d0d;color:#fff}
+.ad.b .peaks{position:absolute;left:0;right:0;top:22%;height:50%;background:url(img/peaks-single.png) center/cover;filter:invert(1);image-rendering:pixelated}
+.ad>*{position:relative}
+.ad .logo{font-size:var(--m);line-height:1}
+.ad footer{display:grid;gap:4px}
+@media(max-width:600px){.ads{grid-template-columns:minmax(0,1fr)}}
+
+/* storyboard */
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 4px}
+.frame{aspect-ratio:16/9;background:var(--well);margin-bottom:8px;position:relative;overflow:hidden}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.frame img.own{object-fit:contain;mix-blend-mode:multiply}
+.board li{display:grid;gap:4px;align-content:start}
+@media(max-width:720px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.embed{aspect-ratio:16/9;background:var(--well);display:grid;place-items:center;text-align:center;padding:16px}
+.embed iframe{width:100%;height:100%;border:0}
+
+/* press release */
+.pr{border:1px solid var(--ink);padding:24px;display:grid;gap:10px;max-width:72ch}
+
+/* KORR feed and journal */
+.publish-shell{width:min(1140px,calc(100% - 2 * var(--gut)));margin-inline:auto}
+.publish-cover{height:clamp(140px,21vw,280px);width:100%;object-fit:cover;object-position:center 46%}
+.publish-title{display:grid;gap:12px;padding-block:clamp(24px,4vw,54px) 24px}
+.publish-title .l{font-size:clamp(42px,7vw,88px)}
+.publish-title p{font-size:15px;max-width:58ch}
+.feed-profile{display:flex;align-items:center;gap:14px;margin-block:22px 16px}
+.feed-avatar{display:grid;place-items:center;width:46px;height:46px;flex:none;border-radius:50%;background:#264631;color:#fff;font:24px var(--logo)}
+.feed-profile strong{display:block;font-size:16px}
+.feed-profile small{font-size:12px;color:var(--mute)}
+.feed-tools{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.feed-tools button,.post-actions button,.post-pages button,.post-close{min-height:40px;padding:0 13px;border:1px solid var(--hair);background:#fff;cursor:pointer}
+.feed-tools button[aria-pressed=true],.post-actions button[aria-pressed=true]{border-color:#264631;background:#e8f0e8;color:#223f2a}
+.feed-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding-bottom:24px}
+.feed-post{border:1px solid var(--hair)}
+.feed-post[hidden]{display:none}
+.post-card-head,.post-caption{padding:12px 14px}
+.post-card-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.post-cover{display:grid;width:100%;padding:0;border:0;background:var(--well);cursor:pointer;position:relative;text-align:left}
+.post-cover img,.post-media img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 52%;background:var(--well)}
+.post-cover img.cutout,.post-media img.cutout{object-fit:contain}
+.post-cover img.pin,.post-media img.pin{object-position:center 42%}
+.post-cover span{position:absolute;left:10px;bottom:10px;padding:5px 9px;background:#fff;color:#171b18}
+.post-cover:hover span{background:#264631;color:#fff}
+.post-caption{display:grid;gap:5px;font-size:14px}
+.post-caption h2{font:24px/1.1 var(--serif)}
+.post-caption .tags{color:var(--green-ink)}
+.post-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.post-dialog{padding:0;width:min(640px,calc(100% - 24px));max-height:90dvh;border:1px solid var(--hair);color:var(--ink)}
+.post-dialog::backdrop{background:#102219ad}
+.post-dialog header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px}
+.post-dialog h2{font:24px/1.1 var(--serif)}
+.post-dialog .post-caption{padding-top:8px}
+.post-pages{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 14px}
+.post-pages button:disabled{opacity:.4;cursor:default}
+.social-plan{display:grid;gap:18px;padding-block:20px 30px;border-top:1px solid var(--hair)}
+.social-plan details{padding:12px 0;border-bottom:1px solid var(--hair)}
+.social-plan summary{font:24px/1.3 var(--serif);cursor:pointer;margin-bottom:8px}
+
+.posts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px;padding-bottom:24px}
+.posts a{display:grid;gap:10px;align-content:start;font-size:15px;border-bottom:1px solid var(--hair);padding-bottom:16px}
+.posts h2{font-size:clamp(25px,3vw,38px)}
+.posts .well{aspect-ratio:16/10}
+.posts .well img.scene{object-position:center 49%}
+.posts .read-link{color:var(--green-ink);font-weight:600}
+.article{width:min(760px,calc(100% - 2 * var(--gut)));margin-inline:auto;padding-block:24px 40px;font-size:16px}
+.article .body{display:grid;gap:14px}
+.article .body h1{font:400 clamp(38px,6.7vw,75px)/1.02 var(--serif);letter-spacing:-.026em}
+.article .body h2{margin-top:12px;font-size:29px}
+.article .body .lead{font-size:19px}
+.article .byline{display:flex;flex-wrap:wrap;gap:8px 16px;padding-block:0 18px;color:var(--mute);font-size:13px}
+.article .byline a{text-decoration:underline;text-underline-offset:3px}
+.article .fig img.cutout{object-fit:contain;mix-blend-mode:normal}
+@media(max-width:640px){.posts,.feed-grid{grid-template-columns:minmax(0,1fr)}}
+.fig{background:var(--well);aspect-ratio:16/9;position:relative;overflow:hidden}
+.fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply}
+figcaption{color:var(--mute);padding-top:6px}
+.layers{display:grid;gap:4px}
+.layers>div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px;align-items:center}
+.meter{height:20px;background:var(--well)}
+.meter i{display:block;height:100%;background:var(--ink)}
+.cta{border:1px solid var(--ink);padding:16px;display:grid;gap:10px;justify-items:start}
+
+/* contact + bag */
+form{display:grid;gap:12px;max-width:560px}
+label{display:grid;gap:4px;text-transform:uppercase;letter-spacing:.02em}
+input,select,textarea{font-size:16px;border:0;border-bottom:1px solid var(--ink);padding:10px 0;background:transparent;border-radius:0;text-transform:none;letter-spacing:0}
+textarea{min-height:120px;resize:vertical}
+.bagrow{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--hair);align-items:start}
+.bagrow .well{aspect-ratio:4/5}
+.linkbtn{background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;text-transform:uppercase;min-height:24px}
+
+/* footer */
+.foot{border-top:1px solid var(--ink);margin-top:24px;padding:24px var(--gut);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
+.foot h2{font-weight:600;text-transform:uppercase;letter-spacing:.02em;margin-bottom:6px}
+.foot li{padding:2px 0}
+.foot .base{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;border-top:1px solid var(--hair);padding-top:12px;color:var(--mute)}
+@media(max-width:720px){.foot{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+[data-view]{display:none}
+[data-view].on{display:block}
+:root{--ease-out:cubic-bezier(.22,1,.36,1)}
+.nav a,.btn,.sizes button,input,select,textarea{
+  transition:background-color .2s,color .2s,border-color .2s,transform .2s;
+}
+.btn:active,.sizes button:active:active{transform:scale(.97)}
+.sizes button:hover:hover{background:var(--well)}
+.foot a,.linkbtn{transition:color .2s}
+.foot a:hover,.linkbtn:hover{color:var(--green-ink)}
+#bagCount{display:inline-block}
+.card .well img,.posts .well img{transition:opacity .35s,transform .55s var(--ease-out)}
+@media(hover:hover){
+  .card:hover .well img,.posts a:hover .well img{transform:scale(1.045)}
+}
+html[data-route-motion]{view-transition-name:none}
+html[data-route-motion] [data-view].on{view-transition-name:storefront}
+html[data-route-motion] [data-product-flight]{view-transition-name:product-image}
+::view-transition{pointer-events:none}
+::view-transition-group(storefront){animation:none}
+::view-transition-old(storefront){animation:route-out .2s ease both}
+::view-transition-new(storefront){animation:route-in .38s var(--ease-out) both}
+::view-transition-group(product-image){animation-duration:.54s;animation-timing-function:var(--ease-out);z-index:1}
+html[data-route-motion=bag]::view-transition-new(storefront){animation:bag-in .48s var(--ease-out) both}
+html[data-route-motion=from-bag]::view-transition-old(storefront){animation:bag-out .24s ease both}
+.route-enter{animation:route-in .38s var(--ease-out) both}
+.route-enter.bag-enter{animation:bag-in .48s var(--ease-out) both}
+[data-view=product].route-enter .gal img:not(.zoom){animation:gallery-in .48s var(--ease-out) both}
+@keyframes route-in{from{opacity:0;transform:translateY(10px)}}
+@keyframes route-out{to{opacity:0;transform:translateY(-6px)}}
+@keyframes bag-in{from{opacity:0;transform:translateX(36px)}}
+@keyframes bag-out{to{opacity:0;transform:translateX(24px)}}
+@keyframes gallery-in{from{opacity:.55;transform:scale(.94)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="logo" href="#shop" aria-label="KORR home">KORR</a>
+  <nav class="nav" aria-label="Main">
+    <a href="#shop" data-nav="shop">Shop</a>
+    <a href="#brand" data-nav="brand">Brand Strategy</a>
+    <a href="#campaign" data-nav="campaign">Media &amp; Ad Suite</a>
+    <a href="#social" data-nav="social">Social</a>
+    <a href="#journal" data-nav="journal">Journal</a>
+    <a href="#contact" data-nav="contact">Contact</a>
+    <a href="#bag" data-nav="bag">Bag (<span id="bagCount">0</span>)</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- ============ SHOP (HOME) ============ -->
+<section data-view="shop">
+  <div class="banner hero"><img src="img/stock/banner-home.jpg" alt="Snowy peaks rising above the clouds"></div>
+  <div class="head">
+    <h1 class="l">Pixel Peaks</h1>
+    <div class="txt">
+      <p class="up">Winter 26 collection</p>
+      <p>A real ridgeline, knitted stitch by stitch into wool. Mountain knitwear and cold-weather layers made in small runs, for the lift line and the city.</p>
+      <div class="row"><a class="btn" href="#p-pixel-peaks-beanie">Shop the beanie</a><a class="btn ghost" href="#brand">Our story</a></div>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="bar"><h2 class="m">New in</h2><span class="up mute">8 items</span></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<!-- ============ PRODUCT (rendered) ============ -->
+<section data-view="product" id="pdp"></section>
+
+<!-- ============ BRAND STRATEGY ============ -->
+<section class="strategy" data-view="brand" aria-labelledby="strategy-title">
+  <header class="strategy-intro strategy-inner">
+    <h1 class="l" id="strategy-title">Brand Strategy</h1>
+    <p>KORR makes mountain knitwear and cold-weather layers for the lift line, the classroom, and the city. Pixel Peaks, our jacquard-knit beanie, leads the Winter 26 launch.</p>
+  </header>
+  <div class="strategy-inner">
+    <img class="strategy-banner" src="img/stock/banner-brand.jpg" alt="Snow-covered mountain peak">
+
+    <section class="strategy-section" aria-labelledby="company-overview">
+      <h2 id="company-overview">Company overview</h2>
+      <div class="strategy-company">
+        <div class="strategy-logo"><span class="logo">KORR</span></div>
+        <dl class="strategy-foundation">
+          <div><dt>Business</dt><dd>KORR is a Denver-based mountain knitwear and layering label founded in 2026. We sell seasonal collections online across the United States.</dd></div>
+          <div><dt>Mission</dt><dd>Make cold-weather essentials that work on the ridge and look at home in the city, built to be worn for years.</dd></div>
+          <div><dt>Vision</dt><dd>Become the first brand people reach for when the temperature drops, from the trailhead to the train platform.</dd></div>
+        </dl>
+      </div>
+      <h3>Core brand values</h3>
+      <dl class="strategy-four">
+        <div class="strategy-item"><dt class="b">Built to last</dt><dd>Use dense knits and practical constructions that can handle repeat wear.</dd></div>
+        <div class="strategy-item"><dt class="b">Design with restraint</dt><dd>Make a focused collection of pieces customers can layer with clothes they already own.</dd></div>
+        <div class="strategy-item"><dt class="b">Produce in small runs</dt><dd>Start with limited batches and use customer demand to guide reorders.</dd></div>
+        <div class="strategy-item"><dt class="b">Start outdoors</dt><dd>Take design cues from real ridgelines, passes, and treelines.</dd></div>
+      </dl>
+    </section>
+
+    <section class="strategy-section" aria-labelledby="target-market">
+      <h2 id="target-market">Target market analysis</h2>
+      <p>KORR’s core customer is a U.S. student or early-career shopper who wants one warm, distinctive piece for both daily wear and weekends outside.</p>
+      <div class="strategy-pair">
+        <article class="strategy-item"><h3>Demographic</h3><p>Focus on ages 18 to 29 across genders, especially college students and early-career workers. Part-time wages or a first salary shape discretionary spending. A $40 beanie gives this group an entry point into the collection.</p></article>
+        <article class="strategy-item"><h3>Geographic</h3><p>Start in Denver and Colorado’s Front Range, where KORR can serve campus shoppers and mountain visitors. Extend online outreach to cold-weather markets such as Salt Lake City, Minneapolis, and Boston. Ship nationwide.</p></article>
+        <article class="strategy-item"><h3>Psychographic</h3><p>Target shoppers who mix outdoor gear with streetwear. They hike, ride, or climb on weekends and value warmth, a recognizable design, and pieces they can wear on campus or on a commute.</p></article>
+        <article class="strategy-item"><h3>Behavioral</h3><p>Plan for mobile discovery through creator videos and outfit posts. Show fit, texture, and both sides of the knit before purchase. Focus on first cold snaps, trip planning, and holiday gifting as buying occasions.</p></article>
+      </div>
+      <div class="strategy-pair">
+        <article class="strategy-box">
+          <h3>Maya, 21</h3>
+          <p class="strategy-source b">Fictional customer persona · Denver design student</p>
+          <p>Maya works part-time at a coffee shop and snowboards at Winter Park on weekends. She saves for a few winter pieces and wants a beanie she can wear in class and on the chairlift. She checks close-up photos and the return policy on her phone before buying. A rider’s styling video gets her attention, and the $40 launch price fits her budget.</p>
+        </article>
+        <article class="strategy-box">
+          <h3>Research behind the launch</h3>
+          <p>Pew found that 80% of U.S. adults ages 18 to 29 used Instagram and 63% used TikTok in 2025. KORR will prioritize Instagram for styling and TikTok for discovery. <a href="https://www.pewresearch.org/internet/2025/11/20/americans-social-media-use-2025/">Pew Research Center, 2025</a>.</p>
+          <p>Outdoor Industry Association reported growth in hiking, camping, and fishing in 2024. KORR’s creative will show everyday outdoor use alongside resort riding. <a href="https://outdoorindustry.org/2024-outdoor-participation-trends-report/">Outdoor Industry Association, 2025</a>.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="strategy-section" aria-labelledby="marketing-mix">
+      <h2 id="marketing-mix">The 4 Ps of marketing</h2>
+      <div class="strategy-pair">
+        <article class="strategy-item">
+          <h3>Product</h3>
+          <p><b>Core offerings.</b> Jacquard and rib-knit beanies, merino-blend layers, fleece, and insulated and shell outerwear.</p>
+          <p><b>Features and selling point.</b> Pixel Peaks comes in five colorways with a double-layer wool-acrylic knit and a unisex fit. A real Colorado ridgeline wraps around the hat, with a distinct knit design on each side.</p>
+          <p><b>Packaging.</b> A recycled kraft box, green KORR wordmark, and topographic tissue carry the mountain motif through to unboxing. A care card shows how to wash and dry the knit.</p>
+        </article>
+        <article class="strategy-item">
+          <h3>Price</h3>
+          <p><b>Strategy.</b> Value-based pricing gives shoppers an entry product with a recognizable design. Pixel Peaks launches at $40 and retails for $44.</p>
+          <p><b>Price points.</b> Beanies run $38–$44, midlayers $128–$148, and outerwear $260–$320.</p>
+          <p><b>Competitive value.</b> At $44, Pixel Peaks sits between Carhartt’s $19.99 everyday cuffed beanie and Patagonia’s $55 Powder Town Beanie. KORR’s price buys a double-layer knit and a wraparound original mountain graphic.</p>
+          <p class="strategy-source">U.S. retail prices checked December 2026. <a href="https://www.carhartt.com/product/A18">Carhartt A18</a> · <a href="https://www.patagonia.com/product/powder-town-ski-beanie/29187.html?dwvar_29187_color=SSOL">Patagonia Powder Town</a>.</p>
+        </article>
+        <article class="strategy-item">
+          <h3>Place</h3>
+          <p><b>Direct online.</b> The mobile-friendly KORR storefront is the primary U.S. channel. Shoppers can compare colorways and see the front and back of each knit. The offer includes free shipping over $75 and free returns within 30 days.</p>
+          <p><b>Physical retail.</b> Test weekend pop-ups in Breckenridge, Park City, and on Denver-area campuses so shoppers can try on the knit.</p>
+          <p><b>Partners.</b> Pitch small collections to independent ski and streetwear shops. Use sales by location and colorway to guide reorders.</p>
+        </article>
+        <article class="strategy-item">
+          <h3>Promotion</h3>
+          <p><b>Reach.</b> Seed samples with local riders and creators. Use TikTok to show the ridge becoming a knit, Instagram to show styling and colorways, and Pinterest to reach winter outfit shoppers. Print and local radio point shoppers to the launch.</p>
+          <p><b>Convert and retain.</b> Send opted-in email and SMS subscribers early access and launch reminders. Follow up with care instructions and invitations to future drops.</p>
+          <p><b>Measure.</b> Track clicks to the shop, sign-ups, purchases, and repeat orders to decide where to invest in the next drop.</p>
+        </article>
+      </div>
+    </section>
+
+    <div class="strategy-actions row">
+      <a class="btn" href="#p-pixel-peaks-beanie">Shop Pixel Peaks</a>
+      <a class="btn ghost" href="#campaign">See the launch campaign</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MEDIA & AD SUITE ============ -->
+<section data-view="campaign">
+  <div class="banner"><img src="img/stock/banner-campaign.jpg" alt="Climber in a red jacket facing a snowy summit"></div>
+  <div class="head">
+    <h1 class="l">Media &amp; Ad Suite</h1>
+    <p>The Pixel Peaks launch campaign: two print ads, a 30-second video storyboard, a 30-second radio script and the official press release.</p>
+  </div>
+
+  <div class="blk">
+    <h2 class="m">Print ads</h2>
+    <div class="ads">
+      <article class="ad a" aria-label="Print ad one, magazine page">
+        <span class="logo">KORR</span>
+        <img src="img/beanie-front.webp" alt="Pixel Peaks beanie">
+        <footer><p class="m">Pixel Peaks.</p><p class="up">Jacquard-knit beanie. Launch price $40. korrknit.com</p></footer>
+      </article>
+      <article class="ad b" aria-label="Print ad two, transit flyer">
+        <span class="logo">KORR</span>
+        <div class="peaks"></div>
+        <footer><p class="m">The ridge, knitted.</p><p class="up">Winter 26. Online and in store December 7.</p></footer>
+      </article>
+    </div>
+  </div>
+
+  <div class="blk">
+    <h2 class="m">Video storyboard</h2>
+    <div class="txt" style="max-width:none">
+      <p class="up mute">30-second spot, six panels of five seconds</p>
+      <ol class="board" id="board"></ol>
+      <div class="embed" id="embed"><p class="up mute">Storyboard slides embed</p></div>
+    </div>
+  </div>
+
+  <div class="blk">
+    <h2 class="m">Radio script</h2>
+    <div class="txt" style="max-width:none">
+      <p class="up mute">“Pixel Peaks” :30 for local FM. Music bed: slow, warm synth, 80 bpm</p>
+      <div class="scroll"><table class="stack"><thead><tr><th>Time</th><th>Cue</th><th>Script</th></tr></thead><tbody id="radio"></tbody></table></div>
+    </div>
+  </div>
+
+  <div class="blk">
+    <h2 class="m">Press release</h2>
+    <article class="pr">
+      <p class="up b">For immediate release</p>
+      <p class="m">KORR launches Pixel Peaks, a beanie knitted from a real mountain ridgeline</p>
+      <p><b>DENVER, Colo., December 7, 2026.</b> KORR, a new Denver mountain knitwear label, today released Pixel Peaks, a jacquard-knit beanie whose pattern is translated stitch by stitch from a photograph of a Colorado ridgeline. The beanie is the first piece in KORR's Winter 26 collection and is available now at korrknit.com for a launch price of $40.00 (regularly $44.00).</p>
+      <p>Each Pixel Peaks beanie is knit in graphite and snow with the KORR mark in green at the cuff. The design converts the ridge into a grid of single stitches, so the mountain reads as pixel art up close and as a clean silhouette from across the street.</p>
+      <p>“We wanted something that feels like the mountain without shouting outdoor brand,” said KORR's marketing director. “It's a beanie you can wear to class on Monday after riding in it all weekend.”</p>
+      <p>The collection will also appear at winter pop-ups in Breckenridge and Park City and at select independent boutiques. Shoppers who join the KORR list get first access to every drop.</p>
+      <p><b>About KORR.</b> KORR makes cold-weather essentials in small runs, designed from real places and built to last. Founded in Denver in 2026.</p>
+      <p><b>Media contact:</b> KORR Press Office, press@korrknit.com, (303) 555-0142</p>
+      <p style="text-align:center">###</p>
+    </article>
+  </div>
+</section>
+
+<!-- ============ SOCIAL ============ -->
+<section data-view="social">
+  <div class="banner"><img src="img/stock/banner-social.jpg" alt="Skier carving down a groomed slope"></div>
+  <div class="head">
+    <h1 class="l">Social Hub</h1>
+    <p>The #PixelPeaks launch on Instagram, TikTok and Pinterest. Mock accounts and mockups only; no public profiles were created.</p>
+  </div>
+
+  <div class="blk">
+    <h2 class="m">Platform plan</h2>
+    <div class="scroll"><table class="stack"><thead><tr><th>Platform</th><th>Role</th><th>Formats</th><th>Cadence</th><th>Goal</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Platform">Instagram</td><td data-l="Role">The look book: product, texture, styling</td><td data-l="Formats">Carousels, Stories, Reels</td><td data-l="Cadence">5 posts a week, daily Stories</td><td data-l="Goal">Saves and link taps to the shop</td></tr>
+      <tr><td data-l="Platform">TikTok</td><td data-l="Role">Reach: the making-of and the reveal</td><td data-l="Formats">15 to 30 second videos</td><td data-l="Cadence">4 videos a week</td><td data-l="Goal">Views, follows, drop-day traffic</td></tr>
+      <tr><td data-l="Platform">Pinterest</td><td data-l="Role">Long-tail discovery for winter outfits</td><td data-l="Formats">Product pins, outfit boards</td><td data-l="Cadence">3 pins a week</td><td data-l="Goal">Clicks from outfit searches</td></tr>
+    </tbody></table></div>
+  </div>
+
+  <div class="blk">
+    <h2 class="m">Mockups</h2>
+    <div class="txt" style="max-width:none">
+      <div class="bar"><span class="up mute">Four concepts: carousel, story, short video, pin</span><div class="ctl"><button type="button" data-car="-1" aria-label="Previous mockup">&larr;</button><button type="button" data-car="1" aria-label="Next mockup">&rarr;</button></div></div>
+      <div class="car" id="car" tabindex="0" aria-label="Social media mockups">
+        <figure><div class="phone"><div class="scr"><div class="bar2"><b>korr</b><span>instagram</span></div><div class="pic"><img src="img/beanie-front.webp" alt=""><div class="pgr"><i></i><i></i><i></i><i></i><i></i></div></div><div class="cap"><b>korr</b><span>Slide for the ridge it's knitted from. Pixel Peaks drops 12.7. #PixelPeaks</span></div></div></div><figcaption class="up">Instagram carousel</figcaption></figure>
+        <figure><div class="phone"><div class="scr dark"><div class="bar2"><b>korr</b><span>story</span></div><div class="pic"><div class="peaks"></div><div class="over"><p class="m">Drop day.</p><span class="sticker">Countdown: 10 am MT</span></div></div><div class="cap"><span>Tap the link for early access</span></div></div></div><figcaption class="up">Instagram story</figcaption></figure>
+        <figure><div class="phone"><div class="scr"><div class="bar2"><b>@korr</b><span>tiktok</span></div><div class="pic"><img src="img/stock/tiktok.jpg" alt="" style="mix-blend-mode:normal"><span class="play"></span></div><div class="cap"><b>POV: your beanie is a real mountain</b><span>Photo to stitch chart to knit in 20 seconds. #PixelPeaks #knitting</span></div></div></div><figcaption class="up">TikTok video concept</figcaption></figure>
+        <figure><div class="phone"><div class="scr"><div class="bar2"><b>korr</b><span>pinterest</span></div><div class="pic"><img src="img/beanie-back.webp" alt=""></div><div class="cap"><b>Winter outfit: pixel beanie + black shell</b><span>korrknit.com</span></div></div></div><figcaption class="up">Pinterest pin</figcaption></figure>
+      </div>
+    </div>
+  </div>
+
+  <div class="blk">
+    <h2 class="m">2-week calendar</h2>
+    <div class="txt" style="max-width:none">
+      <p class="up mute">December 7 to 20, 2026. CTA strategy: week one drives sign-ups and drop-day sales, week two drives gifting.</p>
+      <div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Platform</th><th>Format</th><th>Caption hook</th><th>Hashtags</th><th>CTA</th></tr></thead><tbody id="cal"></tbody></table></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ JOURNAL ============ -->
+<section data-view="journal">
+  <div class="banner"><img src="img/stock/banner-journal.jpg" alt="Snowfield under a bright winter sky"></div>
+  <div class="head">
+    <h1 class="l">Journal</h1>
+    <p>Notes from the studio and the mountain: how we design, and how to stay warm in style.</p>
+  </div>
+  <div class="sec">
+    <div class="posts">
+      <a href="#post-pixel-peaks"><div class="well"><img src="img/beanie-back.webp" alt="Pixel Peaks beanie, back"></div><p class="up mute">Design · 4 min read</p><h2 class="m">We knitted a real mountain onto a beanie. Here's how.</h2><p>From a ridgeline photo to 7,000 stitches: the making of Pixel Peaks.</p></a>
+      <a href="#post-layering"><div class="well"><img class="photo" src="img/stock/post-layering.jpg" alt="Woman layered in a field jacket and beanie"></div><p class="up mute">Guide · 5 min read</p><h2 class="m">Layer like a mountain guide, even if you're just going to class</h2><p>The three-layer system, explained in plain terms, for cold city days.</p></a>
+    </div>
+  </div>
+</section>
+
+<section data-view="post-pixel-peaks">
+  <div class="banner"><img src="img/stock/banner-post.jpg" alt="Snowy mountain range above golden grassland"></div>
+  <article class="article">
+    <aside><a class="up" href="#journal">&larr; Journal</a><p class="up mute">Design · 4 min read · Dec 7, 2026</p><p class="mute"><b>Meta description:</b> How KORR turned a photo of a Colorado ridgeline into the Pixel Peaks jacquard beanie, stitch by stitch.</p></aside>
+    <div class="body">
+      <h1 class="l">We knitted a real mountain onto a beanie</h1>
+      <p class="lead">Look closely at the Pixel Peaks beanie and you'll see squares. Step back and you'll see a ridgeline you could actually hike. That's the whole idea, and it took us 31 sample hats to get it right.</p>
+      <figure><div class="fig"><img src="img/beanie-front.webp" alt="Pixel Peaks beanie, front, with green KORR logo"></div><figcaption>The finished front: graphite peaks on snow, KORR in green at the cuff.</figcaption></figure>
+      <h2 class="m">Why knit a mountain?</h2>
+      <p>Most mountain graphics are drawn: a few triangles and a sun. We wanted a pattern that came from a real place, so the people who ride and hike there would recognise it.</p>
+      <h2 class="m">From photo to stitch chart</h2>
+      <h3 class="up b">Step 1: Shrink the mountain</h3>
+      <p>A jacquard knitting machine works in a grid. Every stitch is one colour or the other, so the photo has to be reduced to a grid about 180 stitches around and 60 rows tall.</p>
+      <h3 class="up b">Step 2: Two colours only</h3>
+      <p>Shadows become graphite, snow becomes white. Mid-tones are faked with a scatter of single stitches, the same trick old newspapers used with dots.</p>
+      <h3 class="up b">Step 3: Knit, check, repeat</h3>
+      <p>Stretch changes everything. A peak that looks sharp on screen goes soft on a head, so we sharpened the steepest lines by hand until the silhouette held.</p>
+      <h2 class="m">What you get</h2>
+      <p>A double-layer knit that's warm without bulk, a pattern that wraps all the way around, and a mountain you can point to on a map. See the full details on the <a href="#p-pixel-peaks-beanie">Pixel Peaks Beanie</a> page, or read how to <a href="#post-layering">build a full cold-weather outfit around it</a>.</p>
+      <div class="cta"><p class="m">Launch price: $40.00</p><p>Pixel Peaks is $4 off during drop week. Small runs mean it won't be back the same.</p><a class="btn" href="#p-pixel-peaks-beanie">Shop the beanie</a></div>
+    </div>
+  </article>
+</section>
+
+<section data-view="post-layering">
+  <div class="banner"><img src="img/stock/banner-post.jpg" alt="Snowy mountain range above golden grassland"></div>
+  <article class="article">
+    <aside><a class="up" href="#journal">&larr; Journal</a><p class="up mute">Guide · 5 min read · Dec 14, 2026</p><p class="mute"><b>Meta description:</b> The base, mid and shell layering system explained simply, so you stay warm on the mountain and comfortable indoors.</p></aside>
+    <div class="body">
+      <h1 class="l">Layer like a mountain guide</h1>
+      <p class="lead">Guides don't own one giant coat. They wear three thin layers and take them on and off all day. The same system works on a 20°F walk to class, and it means you never sweat through a lecture.</p>
+      <h2 class="m">The three layers</h2>
+      <div class="layers" aria-label="How much each layer does">
+        <div><span class="up b">Base</span><div class="meter" title="Moisture control"><i style="width:90%"></i></div></div>
+        <div><span class="up b">Mid</span><div class="meter" title="Warmth"><i style="width:80%"></i></div></div>
+        <div><span class="up b">Shell</span><div class="meter" title="Wind and snow protection"><i style="width:95%"></i></div></div>
+      </div>
+      <p class="mute">Each layer's main job: base moves sweat, mid traps warmth, shell blocks wind and snow.</p>
+      <h3 class="up b">Base: move moisture</h3>
+      <p>Thin merino next to skin pulls sweat away so you don't get cold when you stop moving. Skip cotton; it holds water.</p>
+      <h3 class="up b">Mid: trap heat</h3>
+      <p>Fleece or a knit sweater holds warm air. This is the layer you take off first when you walk inside, like the <a href="#p-basecamp-fleece-hoodie">Basecamp Fleece Hoodie</a> or the <a href="#p-summit-rib-crew">Summit Rib-Knit Crew</a>.</p>
+      <h3 class="up b">Shell: block the weather</h3>
+      <p>A windproof, water-resistant outer layer protects the other two. It doesn't need to be thick.</p>
+      <h2 class="m">Don't forget your head</h2>
+      <p>An uncovered head feels the cold fast, and a beanie is the easiest layer to carry. A double-knit like the <a href="#p-pixel-peaks-beanie">Pixel Peaks Beanie</a> fits in a pocket when you're inside.</p>
+      <figure><div class="fig"><img src="img/beanie-back.webp" alt="Pixel Peaks beanie, back view"></div><figcaption>The finishing layer: Pixel Peaks, back view.</figcaption></figure>
+      <h2 class="m">The one-minute checklist</h2>
+      <p>Base that isn't cotton. One warm mid layer you can remove. A shell that stops wind. A beanie in your pocket. That's it. Curious how we design our knits? Read <a href="#post-pixel-peaks">how we knitted a real mountain</a>.</p>
+      <div class="cta"><p class="m">Build your three layers</p><p>Every Winter 26 piece is designed to layer with the others.</p><a class="btn" href="#shop">Shop the collection</a></div>
+    </div>
+  </article>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section data-view="contact">
+  <div class="banner"><img src="img/stock/banner-contact.jpg" alt="Small cabin in a snowy forest"></div>
+  <div class="head">
+    <h1 class="l">Contact</h1>
+    <p>Questions about an order, a collaboration or the press kit. We answer within two working days.</p>
+  </div>
+  <div class="blk">
+    <h2 class="m">Write to us</h2>
+    <div>
+      <form id="form" novalidate>
+        <label for="cName">Name<input id="cName" name="name" autocomplete="name" required></label>
+        <label for="cEmail">Email<input id="cEmail" name="email" type="email" autocomplete="email" required></label>
+        <label for="cTopic">Topic<select id="cTopic" name="topic"><option>Order or return</option><option>Wholesale and boutiques</option><option>Press</option><option>Creator collaborations</option></select></label>
+        <label for="cMsg">Message<textarea id="cMsg" name="message" required></textarea></label>
+        <button class="btn" type="submit">Send</button>
+        <p class="note" id="formNote" role="status"></p>
+      </form>
+    </div>
+  </div>
+  <div class="blk">
+    <h2 class="m">Studio</h2>
+    <dl class="kv">
+      <dt>Email</dt><dd>hello@korrknit.com</dd>
+      <dt>Press</dt><dd>press@korrknit.com</dd>
+      <dt>Phone</dt><dd>(303) 555-0142</dd>
+      <dt>Studio</dt><dd>Denver, Colorado. Visits by appointment.</dd>
+      <dt>Hours</dt><dd>Monday to Friday, 9 am to 5 pm MT</dd>
+    </dl>
+  </div>
+</section>
+
+<!-- ============ BAG ============ -->
+<section data-view="bag">
+  <div class="head"><h1 class="l">Bag</h1><p id="bagSum"></p></div>
+  <div class="sec" id="bagList"></div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div><h2>Pages</h2><ul><li><a href="#shop">Shop</a></li><li><a href="#brand">Brand Strategy</a></li><li><a href="#campaign">Media &amp; Ad Suite</a></li><li><a href="#social">Social Hub</a></li><li><a href="#journal">Journal</a></li></ul></div>
+  <div><h2>Contact</h2><ul><li><a href="#contact">Contact form</a></li><li>hello@korrknit.com</li><li>(303) 555-0142</li></ul></div>
+  <div><h2>Follow (mock)</h2><ul><li>Instagram @korr</li><li>TikTok @korr</li><li>Pinterest /korr</li></ul></div>
+  <div><h2>Credits</h2><ul><li>Marketing Director: Student Name</li><li>Marketing &amp; Advertising</li><li>Major Project, 2026</li><li>Photos: Unsplash (Unsplash License)</li></ul></div>
+  <div class="base"><span>&copy; 2026 KORR. All rights reserved.</span><span>KORR is a fictional brand for a class project; prices, dates and contacts are sample content.</span></div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const money=n=>'$'+n.toFixed(2);
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+const feedback=element=>{
+  if(reducedMotion.matches)return;
+  element.getAnimations().forEach(animation=>animation.cancel());
+  element.animate([{opacity:.55,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:240,easing:'ease-out'});
+};
+
+const beanieColours=[
+  ['charcoal-pink','Charcoal / Pink','#313136','#ff3677'],
+  ['brown-cream','Brown / Cream','#61442e','#ece0c3'],
+  ['blue-yellow','Royal Blue / Yellow','#1a3cbc','#ffda16'],
+  ['teal-white','Teal / White','#106371','#f3f4e9'],
+  ['black-gold','Black / Gold','#1c1c1c','#ffc513']
+].map(([id,name,knit,peaks])=>{
+  const path='img/pixel-peaks/'+id;
+  return {id,name,knit,peaks,images:[
+    {label:'Scene',src:path+'-scene.webp',className:'photo'},
+    {label:'Front',src:path+'-front.webp',className:''},
+    {label:'Back',src:path+'-back.webp',className:''}
+  ]};
+});
+let beanieColour=beanieColours[0];
+
+const P=[
+  {id:'pixel-peaks-beanie',name:'Pixel Peaks Jacquard Beanie',price:40,was:44,colour:'Snow / Graphite',sizes:['One size'],
+   imgs:['img/beanie-front.webp','img/beanie-back.webp'],
+   colours:beanieColours,
+   desc:'A double-layer jacquard beanie knitted with a real mountain ridgeline that wraps all the way around. Available in five colourways, with the KORR mark at the front hem.',
+   spec:['Double-layer jacquard knit','Acrylic and wool blend','Pattern wraps 360°','Unisex, one size','Hand wash cold, dry flat']},
+  {id:'ridgeline-rib-beanie',name:'Ridgeline Rib Beanie',price:38,colour:'Forest',sizes:['One size'],imgs:['img/stock/p-rib-beanie.jpg'],desc:'A chunky, slouchy rib beanie in a dense merino blend.',spec:['Merino blend','Fold-over cuff','Unisex, one size']},
+  {id:'summit-rib-crew',name:'Summit Rib-Knit Crew',price:128,colour:'Snow',sizes:['XS','S','M','L','XL'],imgs:['img/stock/p-crew.jpg'],desc:'A ribbed merino-blend sweater, soft enough for skin and warm enough to wear as a mid layer.',spec:['Merino wool blend','Ribbed knit','Relaxed fit']},
+  {id:'basecamp-fleece-hoodie',name:'Basecamp Fleece Hoodie',price:148,colour:'Heather Grey',sizes:['XS','S','M','L','XL'],imgs:['img/stock/p-hoodie.jpg'],desc:'A brushed fleece hoodie: the mid layer you pull off the moment you walk inside.',spec:['Recycled polyester fleece','Kangaroo pocket','Relaxed fit']},
+  {id:'scree-shell-jacket',name:'Scree Shell Jacket',price:320,colour:'Olive',sizes:['XS','S','M','L','XL'],imgs:['img/stock/p-shell.jpg'],desc:'A windproof, water-resistant shell with a helmet-compatible hood.',spec:['3-layer shell fabric','Taped seams','Adjustable hood']},
+  {id:'col-down-jacket',name:'Col Down Jacket',price:260,colour:'Black',sizes:['XS','S','M','L','XL'],imgs:['img/stock/p-down.jpg'],desc:'A quilted down jacket that packs into its own pocket.',spec:['Responsibly sourced down','Packs into pocket','Regular fit']},
+  {id:'treeline-knit-scarf',name:'Treeline Knit Scarf',price:56,colour:'Berry Stripe',sizes:['One size'],imgs:['img/stock/p-scarf.jpg'],desc:'A long striped knit scarf with fringed ends.',spec:['Wool blend','180 cm long, fringed ends','Unisex']},
+  {id:'cairn-wool-socks',name:'Cairn Wool Socks, 2-Pack',price:32,colour:'Fair Isle',sizes:['S','M','L'],imgs:['img/stock/p-socks.jpg'],desc:'Cushioned wool-blend socks with a Fair Isle pattern.',spec:['Wool blend','Cushioned sole','Two pairs']}
+];
+const byId=Object.fromEntries(P.map(p=>[p.id,p]));
+const pct=p=>p.was?Math.round((1-p.price/p.was)*100):0;
+const priceHtml=p=>p.was?`<span class="was">${money(p.was)}</span><span class="now">${money(p.price)}</span>`:money(p.price);
+const cls=s=>s.includes('/stock/')?' class="photo"':'';
+const imgs=(p,alt)=>p.imgs.map((s,i)=>`<img src="${s}"${cls(s)} alt="${i?'':alt}" loading="lazy">`).join('');
+const press=(group,button)=>group.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===button));
+const swatches=(p,selected)=>`<div class="swatches" role="group" aria-label="${p.name} colours">${p.colours.map(c=>`
+  <button class="swatch" type="button" data-colour="${c.id}" aria-label="${c.name}" title="${c.name}" aria-pressed="${c===selected}" style="--knit:${c.knit};--peaks:${c.peaks}"><span></span></button>`).join('')}</div>`;
+
+$('#grid').innerHTML=P.map(p=>{
+  const info=`<div class="info"><span>${p.name}</span><span class="price">${priceHtml(p)}</span></div>`;
+  const tag=p.was?`<span class="tag">-${pct(p)}%</span>`:'';
+  if(!p.colours)return `<a class="card" href="#p-${p.id}"><div class="well">${imgs(p,p.name)}${tag}</div>${info}</a>`;
+  return `<article class="card">
+    <div class="colour-card">
+      <a href="#p-${p.id}" aria-label="Shop ${p.name}"><div class="well colour-well" aria-hidden="true">${p.colours.map(c=>`
+        <img class="photo colour-preview${c===beanieColour?' on':''}" data-preview="${c.id}" src="${c.images[0].src}" alt="" loading="lazy">`).join('')}${tag}</div></a>
+      ${swatches(p,beanieColour)}
+    </div>
+    <a href="#p-${p.id}">${info}</a>
+  </article>`;
+}).join('');
+
+const colourCard=$('.colour-card');
+const cardSwatches=colourCard.querySelector('.swatches');
+const canHover=matchMedia('(hover: hover) and (pointer: fine)');
+const previewColour=id=>colourCard.querySelectorAll('[data-preview]').forEach(img=>img.classList.toggle('on',img.dataset.preview===id));
+const selectColour=colour=>{
+  beanieColour=colour;
+  press(cardSwatches,cardSwatches.querySelector(`[data-colour="${colour.id}"]`));
+  previewColour(colour.id);
+};
+cardSwatches.querySelectorAll('button').forEach(button=>{
+  const colour=beanieColours.find(c=>c.id===button.dataset.colour);
+  const restore=()=>previewColour(beanieColour.id);
+  button.addEventListener('pointerenter',()=>{if(canHover.matches)previewColour(colour.id);});
+  button.addEventListener('pointerleave',()=>{if(canHover.matches&&document.activeElement!==button)restore();});
+  button.addEventListener('focus',()=>previewColour(colour.id));
+  button.addEventListener('blur',restore);
+  button.addEventListener('click',()=>selectColour(colour));
+});
+
+/* bag */
+let bag=[];
+try{bag=JSON.parse(localStorage.getItem('korr-bag')||'[]')}catch(e){bag=[]}
+const saveBag=()=>{
+  try{localStorage.setItem('korr-bag',JSON.stringify(bag))}catch(e){}
+  const count=$('#bagCount'),changed=count.textContent!==String(bag.length);
+  count.textContent=bag.length;
+  if(changed)feedback(count);
+};
+saveBag();
+const renderBag=()=>{
+  const items=bag.map((item,index)=>({item,index})).filter(({item})=>byId[item.id]);
+  const total=items.reduce((t,{item})=>t+byId[item.id].price,0);
+  $('#bagSum').textContent=items.length?`${items.length} item${items.length>1?'s':''} · Subtotal ${money(total)}`:'Your bag is empty.';
+  $('#bagList').innerHTML=items.length?items.map(({item,index})=>{
+    const p=byId[item.id],colour=p.colours?.find(c=>c.id===item.colour);
+    const image=colour?`<img src="${colour.images[1].src}" alt="${p.name}, ${colour.name}">`:imgs(p,p.name);
+    return `<div class="bagrow"><div class="well">${image}</div><div class="txt"><p class="up b">${p.name}</p><p class="up mute">${colour?.name??p.colour} · ${item.size}</p><button class="linkbtn" data-rm="${index}">Remove</button></div><span class="price">${priceHtml(p)}</span></div>`;
+  }).join('')+`<div class="bar" style="margin-top:16px"><span class="up b">Subtotal ${money(total)}</span><a class="btn" href="#contact">Checkout (demo)</a></div>`:`<a class="btn" href="#shop">Continue shopping</a>`;
+};
+$('#bagList').addEventListener('click',e=>{const r=e.target.closest('[data-rm]');if(!r)return;bag.splice(+r.dataset.rm,1);saveBag();renderBag();feedback($('#bagSum'));feedback($('#bagList'));});
+
+/* product page */
+const renderPdp=id=>{
+  const p=byId[id];if(!p)return false;
+  let colour=p.colours?beanieColour:null;
+  const views=p.imgs.length===1?[p.imgs[0],p.imgs[0]]:p.imgs;
+  const frames=views.length?views.map((s,i)=>`<div class="well"><img src="${s}" class="${cls(s)?'photo':''}${p.imgs.length===1&&i?' zoom':''}" alt="${p.name}, ${i&&p.imgs.length===1?'detail':'view '+(i+1)}"></div>`).join(''):'<div class="well"></div><div class="well"></div>';
+  const n=Math.max(views.length,2);
+  const gallery=colour?`<div class="gal-wrap colour-gallery">
+    <div class="gal" id="gal"><div class="well"><img id="colourImage" src="${colour.images[0].src}" class="photo" alt="${p.name}, ${colour.name}, scene"></div></div>
+    <div class="image-options" id="imageOptions" role="group" aria-label="Product views">${colour.images.map(({label,src,className},i)=>`
+      <button type="button" aria-pressed="${i===0}" data-image="${i}"><img src="${src}" class="${className}" alt=""><span>${label}</span></button>`).join('')}</div>
+    </div>`:`<div class="gal-wrap"><div class="gal" id="gal" tabindex="0" aria-label="Product images">${frames}</div><div class="dots" id="dots">${Array.from({length:n},(_,i)=>`<span class="${i?'':'on'}"></span>`).join('')}</div></div>`;
+  $('#pdp').innerHTML=`<div class="pdp">
+    <div class="side txt"><p class="up mute"><a href="#shop">Shop</a> / Winter 26</p><p>${p.desc}</p><ul class="spec">${p.spec.map(s=>`<li>${s}</li>`).join('')}</ul></div>
+    ${gallery}
+    <div class="side">
+      <h1 class="m">${p.name}</h1>
+      <p class="up">${priceHtml(p)}${p.was?` <span class="now">-${pct(p)}%</span>`:''}</p>
+      <div><p class="up mute" id="colourName">${colour?.name??p.colour}</p>${colour?swatches(p,colour):''}</div>
+      <div class="sizes" id="sizes">${p.sizes.map((s,i)=>`<button type="button" aria-pressed="${p.sizes.length===1}">${s}</button>`).join('')}</div>
+      <button class="btn wide" id="add" type="button">Add to bag</button>
+      <p class="note" id="addNote" role="status"></p>
+      <p class="up mute">Free shipping over $75 · Free returns within 30 days</p>
+    </div></div>`;
+  if(colour){
+    const options=$('#imageOptions'),colourOptions=$('#pdp .swatches'),image=$('#colourImage');
+    const showImage=button=>{
+      const {label,src,className}=colour.images[button.dataset.image];
+      image.className=className;
+      image.alt=`${p.name}, ${colour.name}, ${label.toLowerCase()}`;
+      image.src=src;
+      press(options,button);
+    };
+    options.addEventListener('click',e=>{
+      const button=e.target.closest('button');
+      if(button)showImage(button);
+    });
+    colourOptions.addEventListener('click',e=>{
+      const button=e.target.closest('button');
+      if(!button)return;
+      colour=p.colours.find(c=>c.id===button.dataset.colour);
+      selectColour(colour);
+      press(colourOptions,button);
+      $('#colourName').textContent=colour.name;
+      $('#addNote').textContent='';
+      options.querySelectorAll('img').forEach((thumb,i)=>thumb.src=colour.images[i].src);
+      showImage(options.querySelector('[aria-pressed=true]'));
+    });
+  }else{
+    const g=$('#gal');
+    g.addEventListener('scroll',()=>{const i=Math.round(g.scrollLeft/g.clientWidth);document.querySelectorAll('#dots span').forEach((d,k)=>d.classList.toggle('on',k===i));},{passive:true});
+  }
+  $('#sizes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#sizes button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#addNote').textContent='';});
+  $('#add').addEventListener('click',()=>{
+    const size=$('#sizes [aria-pressed=true]'),note=$('#addNote');
+    if(size){
+      bag.push({id:p.id,size:size.textContent,...(colour?{colour:colour.id}:{})});
+      saveBag();
+      note.innerHTML='Added to bag · <a href="#bag" style="text-decoration:underline">View bag</a>';
+    }else{
+      note.textContent='Select a size';
+    }
+    feedback(note);
+  });
+  return p;
+};
+
+/* storyboard */
+const SB=[
+  ['0:00–0:05','Wide shot','Dawn over a snowy Colorado ridge. Camera holds still.','SFX: wind. Music bed fades in.'],
+  ['0:05–0:10','Macro close-up','Knitting machine needles stitch the ridge, row by row.','SFX: rhythmic machine clicks on the beat.'],
+  ['0:10–0:15','Medium shot','A rider steps off a city train at night and pulls on the beanie.','VO: “Some mountains you climb.”'],
+  ['0:15–0:20','Match cut','The real ridge dissolves into the same ridge on the beanie.','VO: “Some you wear.”'],
+  ['0:20–0:25','Group shot','Friends in a lift line, laughing, four Pixel Peaks beanies.','Music swells. SFX: chairlift hum.'],
+  ['0:25–0:30','Pack shot','Beanie on white. KORR logo in green. Price and URL.','VO: “Pixel Peaks. Forty dollars at launch. korrknit.com.”']
+];
+const SBI=['img/stock/sb1.jpg','img/stock/sb2.jpg','img/stock/sb3.jpg','img/stock/sb4.jpg','img/stock/sb5.jpg','img/beanie-front.webp'];
+$('#board').innerHTML=SB.map((r,i)=>`<li><div class="frame"><img src="${SBI[i]}"${i===5?' class="own"':''} alt="Panel ${i+1} reference: ${r[1].toLowerCase()}" loading="lazy"></div><p class="up b">Panel ${i+1} · ${r[0]}</p><p class="up">${r[1]}</p><p>${r[2]}</p><p class="mute">${r[3]}</p></li>`).join('');
+
+/* radio */
+const RS=[
+  ['0:00','SFX','Wind across a high ridge. A chairlift creaks.'],
+  ['0:03','MUSIC','Warm synth bed fades in under the wind.'],
+  ['0:05','VO (calm, low)','“There’s a ridge in Colorado that most people only see from the chairlift.”'],
+  ['0:10','SFX','Knitting machine clicking in rhythm.'],
+  ['0:11','VO','“We turned it into seven thousand stitches.”'],
+  ['0:15','VO','“Meet Pixel Peaks, the jacquard beanie from KORR. Warm enough for the summit. Sharp enough for the city.”'],
+  ['0:22','MUSIC','Bed lifts. Wind out.'],
+  ['0:23','VO (brighter)','“Forty dollars during launch week. Online now at k-o-r-r knit dot com.”'],
+  ['0:28','SFX + VO','Single soft chime. “KORR. Wear the ridge.”'],
+  ['0:30','MUSIC','Out.']
+];
+$('#radio').innerHTML=RS.map(r=>`<tr><td class="t" data-l="Time">${r[0]}</td><td class="t up b" data-l="Cue">${r[1]}</td><td data-l="Script">${r[2]}</td></tr>`).join('');
+
+/* calendar: Mon Dec 7 – Sun Dec 20, 2026 */
+const days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const CAL=[
+  ['Instagram','Carousel','Slide to see the ridge it was knitted from.','#PixelPeaks #KORR','Shop now, link in bio'],
+  ['TikTok','Video','POV: your beanie is a real mountain.','#PixelPeaks #knittok #gorpcore','Follow for drop day'],
+  ['Instagram','Story','Drop is live. 10 am MT.','#PixelPeaks','Swipe up to shop'],
+  ['Pinterest','Pin','Winter outfit: pixel beanie + black shell.','#winteroutfit #skistyle','Save and shop'],
+  ['TikTok','Video','31 sample hats to get this right.','#PixelPeaks #behindthescenes','Read the journal'],
+  ['Instagram','Reel','Lift line to lecture hall in one beanie.','#KORR #snowboarding','Launch price ends Sunday'],
+  ['Instagram','Story','Poll: graphite or snow next?','#KORR','Vote, then shop'],
+  ['TikTok','Video','Stitch this with your mountain.','#PixelPeaks #stitch','Duet to win a beanie'],
+  ['Instagram','Carousel','Three layers, zero sweaty lectures.','#layering #KORR','Read the layering guide'],
+  ['Pinterest','Board','Gift guide: under $50 for the rider in your life.','#giftguide #skigifts','Shop gifts'],
+  ['TikTok','Video','Wrapping a mountain.','#giftwrap #PixelPeaks','Order by Dec 18 for delivery'],
+  ['Instagram','Reel','Creator takeover: a day at Winter Park.','#KORRcrew #winterpark','Tag us to be featured'],
+  ['Instagram','Story','Last call for holiday shipping.','#KORR','Shop before 11:59 pm'],
+  ['Instagram','Carousel','Your #KORRcrew photos this week.','#KORRcrew','Join the list for the next drop']
+];
+$('#cal').innerHTML=CAL.map((r,i)=>{const d=new Date(2026,11,7+i);return `<tr><td class="t" data-l="Date">${days[d.getDay()]} ${d.getMonth()+1}/${d.getDate()}</td><td data-l="Platform">${r[0]}</td><td data-l="Format">${r[1]}</td><td data-l="Hook">${r[2]}</td><td data-l="Hashtags">${r[3]}</td><td data-l="CTA">${r[4]}</td></tr>`}).join('');
+
+/* carousel */
+const car=$('#car');
+const step=dir=>{const w=car.firstElementChild.getBoundingClientRect().width+16;car.scrollBy({left:dir*w,behavior:reducedMotion.matches?'auto':'smooth'});};
+document.querySelectorAll('[data-car]').forEach(b=>b.addEventListener('click',()=>step(+b.dataset.car)));
+car.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+
+/* contact */
+$('#form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const f=e.target,ok=f.name.value.trim()&&/\S+@\S+\.\S+/.test(f.email.value)&&f.message.value.trim();
+  $('#formNote').textContent=ok?'Thanks. This demo form does not send messages; email hello@korrknit.com instead.':'Please fill in your name, a valid email and a message.';
+  feedback($('#formNote'));
+});
+
+/* router */
+const META={
+  shop:['KORR','KORR makes mountain knitwear and cold-weather layers. Shop the Pixel Peaks jacquard beanie and the Winter 26 collection.'],
+  brand:['Brand Strategy · KORR','KORR company overview, mission, values, target market and 4 P\'s marketing mix.'],
+  campaign:['Media & Ad Suite · KORR','The Pixel Peaks launch campaign: print ads, video storyboard, radio script and press release.'],
+  social:['Social Hub · KORR','The #PixelPeaks social campaign: platform plan, mockups and a two-week content calendar.'],
+  journal:['Journal · KORR','Stories from the KORR studio and the mountain.'],
+  'post-pixel-peaks':['We knitted a real mountain onto a beanie · KORR','How KORR turned a photo of a Colorado ridgeline into the Pixel Peaks jacquard beanie, stitch by stitch.'],
+  'post-layering':['Layer like a mountain guide · KORR','The base, mid and shell layering system explained simply, so you stay warm on the mountain and comfortable indoors.'],
+  contact:['Contact · KORR','Contact KORR about orders, wholesale, press or collaborations.'],
+  bag:['Bag · KORR','Your KORR bag.']
+};
+const metaDesc=document.querySelector('meta[name=description]');
+const views=new Map(Array.from(document.querySelectorAll('[data-view]'),element=>[element.dataset.view,element]));
+let activeView,activeRoute,shopScroll=0,transition,request=0,sharedImage;
+const cardImage=route=>document.querySelector(`#grid a[href="#${route}"] .well`);
+const markImage=element=>{
+  sharedImage?.removeAttribute('data-product-flight');
+  sharedImage=element;
+  sharedImage?.setAttribute('data-product-flight','');
+};
+const reveal=new IntersectionObserver(entries=>{
+  entries.forEach(({target,isIntersecting})=>{
+    if(!isIntersecting)return;
+    reveal.unobserve(target);
+    if(reducedMotion.matches)return;
+    target.animate([{opacity:.4,transform:'translateY(12px)'},{opacity:1,transform:'none'}],
+      {duration:420,easing:'cubic-bezier(.22,1,.36,1)'});
+  });
+});
+const route=()=>{
+  const id=++request;
+  transition?.skipTransition();
+  transition=null;
+  markImage(null);
+  const root=document.documentElement;
+  delete root.dataset.routeMotion;
+  const hash=location.hash.slice(1)||'shop';
+  const product=hash.startsWith('p-')&&Object.hasOwn(byId,hash.slice(2))?byId[hash.slice(2)]:null;
+  const view=product?'product':Object.hasOwn(META,hash)?hash:'shop';
+  const nav=product?'shop':view.startsWith('post-')?'journal':view;
+  const next=views.get(view);
+  const openingProduct=activeView==='shop'&&product;
+  const closingProduct=activeView==='product'&&view==='shop';
+  if(openingProduct)shopScroll=window.scrollY;
+  const source=openingProduct?cardImage(hash):closingProduct?$('#gal .well'):null;
+  const bounds=source?.getBoundingClientRect();
+  const shared=bounds&&bounds.bottom>0&&bounds.top<window.innerHeight;
+  const previousRoute=activeRoute;
+
+  const update=()=>{
+    if(id!==request)return;
+    reveal.disconnect();
+    if(product)renderPdp(product.id);
+    if(view==='bag')renderBag();
+    views.forEach(element=>element.classList.remove('on','route-enter','bag-enter'));
+    next.classList.add('on');
+    document.querySelectorAll('[data-nav]').forEach(link=>{
+      if(link.dataset.nav===nav)link.setAttribute('aria-current','page');
+      else link.removeAttribute('aria-current');
+    });
+    document.title=product?product.name+' · KORR':META[view][0];
+    metaDesc.content=product?product.desc:META[view][1];
+    window.scrollTo(0,closingProduct?shopScroll:0);
+    activeView=view;
+    activeRoute=hash;
+    next.querySelectorAll('.sec:not(:has(.card,.posts)),.blk,.card,.posts > a,.article figure').forEach(element=>{
+      if(element.getBoundingClientRect().top>=window.innerHeight)reveal.observe(element);
+    });
+  };
+
+  if(!activeView||reducedMotion.matches||!document.startViewTransition){
+    update();
+    if(!reducedMotion.matches)next.classList.add('route-enter',...(view==='bag'?['bag-enter']:[]));
+    return;
+  }
+
+  root.dataset.routeMotion=view==='bag'?'bag':activeView==='bag'?'from-bag':'page';
+  if(shared)markImage(source);
+  transition=document.startViewTransition(()=>{
+    update();
+    if(id===request&&shared)markImage(openingProduct?$('#gal .well'):cardImage(previousRoute));
+  });
+  const current=transition;
+  current.finished.then(()=>{
+    if(transition!==current)return;
+    transition=null;
+    markImage(null);
+    delete root.dataset.routeMotion;
+  });
+};
+history.scrollRestoration='manual';
+window.addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
